@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PD-DT Másodfokú egyenlet megoldása</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #eef2f3, #8e9eab);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #222;
+    }
+
+    h1 {
+      color: #222;
+      margin-bottom: 10px;
+    }
+
+    .container {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+
+    input {
+      width: 60px;
+      padding: 6px;
+      margin: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #535355;
+    }
+
+    .eredmeny {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Másodfokú egyenlet</h1>
+    <p>Oldd meg az <strong>ax² + bx + c = 0</strong> egyenletet!</p><p>tt az 'a', 'b' és a 'c' számok az együtthatók az 'x' ismeretlen.</p>
+
+<p>A megoldások számát a diszkrimináns (D) mutatja meg. Képlete: b² - 4ac</p>
+
+<p>Ha D > 0, akkor két megoldás van</p>
+<p>Ha D = 0, akkor egy megoldás van</p>
+<p>Ha D < 0, akkor nincs megoldás</p>
+
+    <div>
+      <label>a = </label><input type="number" id="a" value="1">
+      <label>b = </label><input type="number" id="b" value="2">
+      <label>c = </label><input type="number" id="c" value="1">
+    </div>
+
+    <button onclick="szamol()">Számolás</button>
+
+    <div class="eredmeny" id="eredmeny"></div>
+  </div>
+
+  <footer>
+    © 2025.október 21. Készítette: Paczári Dániel és Dobos Tibor
+  </footer>
+
+  <script>
+    function szamol() {
+      const a = parseFloat(document.getElementById("a").value);
+      const b = parseFloat(document.getElementById("b").value);
+      const c = parseFloat(document.getElementById("c").value);
+      const eredmeny = document.getElementById("eredmeny");
+
+      if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        eredmeny.innerHTML = "Kérlek, adj meg minden értéket!";
+        return;
+      }
+
+      const D = b*b - 4*a*c;
+      let szoveg = `<p>Diszkrimináns: <strong>D = ${D}</strong></p>`;
+
+      if (D < 0) {
+        szoveg += `<p>Nincs valós gyök.</p>`;
+      } else if (D === 0) {
+        const x = -b / (2*a);
+        szoveg += `<p>Egy valós gyök van: <strong>x = ${x}</strong></p>`;
+      } else {
+        const x1 = (-b + Math.sqrt(D)) / (2*a);
+        const x2 = (-b - Math.sqrt(D)) / (2*a);
+        szoveg += `<p>Két valós gyök van:<br><strong>x₁ = ${x1}</strong><br><strong>x₂ = ${x2}</strong></p>`;
+      }
+
+      eredmeny.innerHTML = szoveg;
+    }
+  </script>
+
+</body>
+</html>
